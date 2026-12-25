@@ -73,7 +73,7 @@ assert.match(home, /"@type": "FAQPage"/);
 
 const js = readFileSync(join(root, 'assets/site.js'), 'utf8');
 assert.match(js, /params\.get\('objetivo'\)/, 'O contato deve aceitar objetivo pré-selecionado.');
-assert.match(home, /site\.css\?v=11\.1\.4/);
-assert.match(contact, /site\.js\?v=11\.1\.4/);
+assert.match(home, /site\.css\?v=11\.1\.5/);
+assert.match(contact, /site\.js\?v=11\.1\.5/);
 
 console.log('Site smoke: OK');

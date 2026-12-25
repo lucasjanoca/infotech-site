@@ -88,3 +88,27 @@ const items=[...document.querySelectorAll('[data-rise],.work-card,.s4-card,.st5-
 const seen=new IntersectionObserver(list=>{let n=0;list.forEach(({isIntersecting,target})=>{if(!isIntersecting)return;target.style.setProperty('--d',Math.min(n++*.08,.4)+'s');target.classList.add('seen');seen.unobserve(target)})},{rootMargin:'0px 0px -8% 0px'});
 items.forEach(el=>{el.classList.add('rise');seen.observe(el)});
 })();
+
+/* Fundo do site: os mesmos traços da abertura, atrás de tudo. Áreas brancas, azuis, cartões e fotos ficam por cima e os cobrem */
+(()=>{
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,hero=document.querySelector('.hero .field');
+const cv=document.createElement('canvas'),ctx=cv.getContext('2d');cv.className='backdrop';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
+const mouse={x:0,y:0,at:-1e9};let w=0,h=0,x=null,y=0,raf=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse.x=e.clientX;mouse.y=e.clientY;mouse.at=performance.now()}},{passive:true});
+function draw(t){
+  let tx=w*(.5+.38*Math.sin(t/2900)),ty=h*(.5+.32*Math.cos(t/2100));
+  if(t-mouse.at<2500){tx=mouse.x;ty=mouse.y}
+  if(x===null){x=tx;y=ty}x+=(tx-x)*.07;y+=(ty-y)*.07;
+  ctx.clearRect(0,0,w,h);ctx.lineCap='round';ctx.lineWidth=2;
+  /* a abertura já tem os próprios traços; aqui começa logo abaixo dela, na mesma malha */
+  const box=hero?hero.getBoundingClientRect():null,from=box?box.bottom:0,gap=w<700?34:46,reach=w<700?230:430;
+  const base=box?box.top:-scrollY;let py=base+gap/2+Math.ceil((Math.max(0,from)-base-gap/2)/gap)*gap;
+  for(;py<h+gap;py+=gap)for(let px=gap/2;px<w;px+=gap){
+    const dx=x-px,dy=y-py,d=Math.hypot(dx,dy)||1,near=Math.max(0,1-d/reach),n=near*near,len=2+n*17,ux=dx/d*len/2,uy=dy/d*len/2;
+    ctx.strokeStyle=`rgba(70,130,255,${.13+n*.75})`;ctx.beginPath();ctx.moveTo(px-ux,py-uy);ctx.lineTo(px+ux,py+uy);ctx.stroke()}
+}
+const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0);draw(0)};
+new ResizeObserver(size).observe(cv);size();
+if(still){addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw(0)})},{passive:true});return}
+const loop=t=>{draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+})();
