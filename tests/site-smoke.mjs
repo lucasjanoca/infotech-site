@@ -18,23 +18,21 @@ const studio = html.get('estudio/index.html');
 const projects = JSON.parse(readFileSync(join(root, 'projects.json'), 'utf8'));
 
 assert.equal(projects.length, 9, 'A quantidade de projetos mudou; atualize a prova da home.');
-assert.match(home, /9 projetos apresentados/);
-assert.match(home, /class="trust-rail/);
-assert.match(home, /class="outcome-grid/);
-assert.match(home, /class="case-proof-grid/);
-assert.match(home, /class="path-grid/);
+assert.match(home, /9 projetos/);
+assert.match(home, /class="reel/);
+assert.match(home, /class="gains/);
+assert.match(home, /class="stack/);
+assert.match(home, /class="paths/);
 const styles = readFileSync(join(root, 'assets/site.css'), 'utf8');
-assert.match(styles, /"label label" "title title" "visual description"/, 'Os cards devem ter títulos acima da imagem e descrição lado a lado.');
-assert.match(styles, /grid-template-areas:"label" "title" "visual" "description"/, 'Em celulares estreitos, os cards devem empilhar imagem e descrição para facilitar a leitura.');
-assert.match(styles, /\.catalog-grid\{grid-template-columns:1fr/, 'A galeria deve usar uma coluna em celulares estreitos.');
-assert.match(styles, /\.menu-button::after\{content:"Menu"\}/, 'O menu mobile deve ter um rótulo visível.');
+assert.equal((home.match(/class="nav-links"[\s\S]*?<\/div>/)[0].match(/<a /g) || []).length, 5, 'O menu deve mostrar os quatro links e o WhatsApp, sem esconder no celular.');
+assert.match(home, /class="nav-wa" href="https:\/\/wa\.me\/5515997696477/, 'O menu deve levar direto ao WhatsApp.');
+for (const [file, source] of html) assert.doesNotMatch(source, /type="password"|InfoTech Identity|accounts\.google/, `${file} não deve ter login.`);
 assert.match(styles, /font-size:16px;min-height:52px/, 'Campos do formulário mobile devem evitar zoom automático e facilitar o toque.');
 assert.equal((home.match(/class="path-image"/g) || []).length, 4, 'As quatro opções devem exibir uma imagem coerente.');
-assert.match(home, /class="process-flow/);
-assert.match(home, /class="home-faq/);
-assert.equal((studio.match(/class="st6-showcase-card/g) || []).length, 3, 'A página Estúdio deve mostrar três projetos reais na composição visual.');
+assert.match(home, /class="assure/);
+assert.match(home, /class="faq/);
+assert.equal((studio.match(/<section class="wrap works"[\s\S]*?<\/section>/)[0].match(/<img /g) || []).length, 3, 'A página Estúdio deve mostrar três projetos reais.');
 assert.doesNotMatch(studio, /conceito-ao-lancamento\.svg/, 'A ilustração genérica não deve continuar como imagem principal do Estúdio.');
-assert.match(studio, /PROVA VISUAL \/ PROJETOS REAIS/);
 
 for (const [file, source] of html) {
   assert.equal((source.match(/<h1\b/gi) || []).length, 1, `${file} deve ter exatamente um H1.`);
@@ -75,7 +73,7 @@ assert.match(home, /"@type": "FAQPage"/);
 
 const js = readFileSync(join(root, 'assets/site.js'), 'utf8');
 assert.match(js, /params\.get\('objetivo'\)/, 'O contato deve aceitar objetivo pré-selecionado.');
-assert.match(home, /site\.css\?v=10\.0\.4/);
-assert.match(contact, /site\.js\?v=8\.1\.1/);
+assert.match(home, /site\.css\?v=11\.1\.0/);
+assert.match(contact, /site\.js\?v=11\.1\.0/);
 
 console.log('Site smoke: OK');
