@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestão Automotiva: demonstração | InfoTech.io</title>
+<meta name="description" content="Demonstração aberta do sistema de gestão para estéticas automotivas da InfoTech.io, com dados inventados.">
+<link rel="canonical" href="https://infotech-io.com.br/projetos/gestao-automotiva/demo/">
+<link rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="app.css"></head><body>
+<div class="demo-bar"><h1>Demonstração da Gestão Automotiva, com dados inventados</h1><div><button type="button" id="demoReset">Recomeçar</button><a href="https://wa.me/5515997696477?text=Ol%C3%A1%2C%20InfoTech%21%20Testei%20a%20demonstra%C3%A7%C3%A3o%20da%20Gest%C3%A3o%20Automotiva%20e%20quero%20algo%20parecido." target="_blank" rel="noopener noreferrer">Quero algo parecido</a></div></div>
+
+  
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Menu principal">
+      <div class="brand"><div class="brand-mark" aria-hidden="true"><img src="mark.svg" alt="" width="64" height="64"></div><div><strong>InfoTech<span class="brand-dot">.io</span></strong><small>SISTEMAS <i>•</i> TECNOLOGIA</small></div></div>
+      <div class="sidebar-label">ESPAÇO DE TRABALHO</div>
+      <nav id="sidebarNav" class="nav-list" aria-label="Navegação principal"></nav>
+      <div class="sidebar-bottom"><div class="workspace-label">SISTEMA INFOTECH.IO</div><div class="workspace-summary" id="workspaceSummary"><span class="live-dot"></span><span>Acesso restrito</span></div><div class="sidebar-user"><div class="avatar">IT</div><div><strong id="sidebarCompany">Minha empresa</strong><small id="sidebarAccount">Aguardando acesso</small></div></div></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div class="topbar-start"><button class="icon-button hamburger" data-action="toggle-menu" aria-label="Abrir menu">☰</button><div class="breadcrumbs">Painel interno <span>/</span> <strong id="breadcrumb">Visão geral</strong></div></div><div class="topbar-actions"><span class="topbar-date" id="topDate"></span><div class="workspace-switch" id="workspaceSwitch" hidden><label class="sr-only" for="workspaceSelect">Empresa</label><select id="workspaceSelect" aria-label="Selecionar empresa"></select></div><button class="btn btn-outline btn-sm account-btn" id="cloudButton" data-cloud-action="open">☁ Entrar</button><button class="btn btn-primary top-new" data-action="new-order"><span class="plus">＋</span> Novo atendimento</button></div></header>
+      <div class="page-content" id="app" aria-live="polite"></div>
+      <footer class="app-footer" id="appFooter">InfoTech.io • Gestão automotiva • Acesso restrito</footer>
+    </main>
+  </div>
+  <nav id="mobileNav" class="mobile-nav" aria-label="Menu móvel"></nav>
+  <div id="modalRoot"></div>
+  <div id="authRoot"></div>
+  <div id="syncBlocker" class="sync-blocker" hidden><div class="sync-blocker-box" id="syncBlockerText">Sincronizando...</div></div>
+  <div id="toastRoot" aria-live="polite" aria-atomic="true"></div><noscript>Ative o JavaScript para acessar o InfoTech.io.</noscript>
+  
+  
+  
+
+<script src="dados-exemplo.js"></script>
+<script src="app.js"></script></body></html>

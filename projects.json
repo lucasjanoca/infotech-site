@@ -185,8 +185,8 @@
       "GitHub Pages"
     ],
     "status": "Em evolução",
-    "stage": "Acesso controlado",
-    "demo": "",
+    "stage": "Demonstração aberta",
+    "demo": "https://infotech-io.com.br/projetos/gestao-automotiva/demo/",
     "repo": "https://github.com/lucasjanoca/gestao-estetica-automotiva",
     "theme": "auto",
     "model": "Sistema de gestão sob medida"
