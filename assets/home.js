@@ -54,12 +54,34 @@ setInterval(next,2800);
 show.addEventListener('pointerenter',e=>{wait=e.pointerType==='mouse'});show.addEventListener('pointerleave',()=>{wait=false});
 hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)/r.width-.5);hero.style.setProperty('--my',(e.clientY-r.top)/r.height-.5)},{passive:true});
 
-/* Vitrine: velocidade sempre igual, sem relação com a rolagem; pausa com o mouse ou o teclado em cima */
+/* Vitrine: gira sozinha em velocidade constante e pode ser arrastada como uma roda, com o mouse ou o dedo */
 const list=document.querySelector('.reel ul'),count=list.children.length;
 [...list.children].forEach(li=>{const c=li.cloneNode(true);c.setAttribute('aria-hidden','true');c.firstElementChild.tabIndex=-1;list.append(c)});
-const lap=()=>{const w=list.children[count].offsetLeft-list.children[0].offsetLeft;list.style.setProperty('--lap',-w+'px');list.style.setProperty('--time',w/42+'s')};
+let turn=1;
+const lap=()=>{const w=list.children[count].offsetLeft-list.children[0].offsetLeft;list.style.setProperty('--lap',-w+'px');list.style.setProperty('--time',w/42+'s');turn=w/42*1000};
 lap();let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;lap()}});
 list.classList.add('run');
+const spin=list.getAnimations()[0];
+if(spin){
+ const pull=dx=>{spin.currentTime=((spin.currentTime-dx/42*1000)%turn+turn)%turn};
+ let id=null,x0=0,last=0,moved=false,trail=[],coast=0;
+ const hold=on=>list.classList.toggle('held',on);
+ const roll=v=>{let t=performance.now();const step=n=>{const dt=Math.min(.05,(n-t)/1000);t=n;v=-42+(v+42)*Math.exp(-dt/.55);pull(v*dt);if(Math.abs(v+42)>4)coast=requestAnimationFrame(step);else{coast=0;hold(false)}};coast=requestAnimationFrame(step)};
+ list.addEventListener('dragstart',e=>e.preventDefault());
+ list.addEventListener('pointerenter',()=>{if(id===null&&!coast)list.classList.remove('free')});
+ list.addEventListener('pointerdown',e=>{if(e.button||id!==null)return;cancelAnimationFrame(coast);coast=0;id=e.pointerId;x0=last=e.clientX;moved=false;trail=[[e.timeStamp,last]];hold(true)});
+ list.addEventListener('pointermove',e=>{
+  if(e.pointerId!==id)return;
+  if(!moved){if(Math.abs(e.clientX-x0)<6)return;moved=true;last=e.clientX;list.setPointerCapture(id);list.classList.add('drag')}
+  pull(e.clientX-last);last=e.clientX;trail.push([e.timeStamp,last]);trail=trail.filter(p=>e.timeStamp-p[0]<90)});
+ const drop=e=>{
+  if(e.pointerId!==id)return;id=null;list.classList.remove('drag');
+  if(!moved){hold(false);return}
+  list.classList.add('free');const a=trail[0],dt=e.timeStamp-a[0];
+  roll(dt>0&&trail.length>1&&e.timeStamp-trail.at(-1)[0]<90?Math.max(-3200,Math.min(3200,(last-a[1])/dt*1000)):0)};
+ addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+ list.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+}
 
 const rows=$$('.gains li'),cases=$$('.case');
 function onScroll(){
