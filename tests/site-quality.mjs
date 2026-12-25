@@ -60,7 +60,7 @@ for (const file of htmlFiles) {
 const expectedDestinations = new Map([
   ['stoski-films', 'https://lucasjanoca.github.io/stoski-films/'],
   ['italo-efootball', 'https://lucasjanoca.github.io/italo-efootball/'],
-  ['empilhadores', 'https://infotech-io.com.br/sistemas/empilhadores/?demo'],
+  ['empilhadores', 'https://infotech-io.com.br/sistemas/empilhadores/'],
 ]);
 for (const [id, demo] of expectedDestinations) {
   assert.equal(projects.find((project) => project.id === id)?.demo, demo, `Destino publicado incorreto para ${id}.`);
