@@ -3,19 +3,20 @@
 (function(){
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const year=$('[data-year]');if(year)year.textContent=String(Math.max(2027,new Date().getFullYear()));
-/* Menu: a sombra acompanha o ponteiro (ou o dedo), passa pelo WhatsApp e some quando ele sai */
+/* Menu: a sombra acompanha o ponteiro (ou o dedo), passa pelo WhatsApp e some quando ele sai; o WhatsApp enche como os botões */
 const bar=$('.nav-links');
 if(bar){
  const items=[...bar.children],glow=document.createElement('i');glow.className='nav-glow';bar.prepend(glow);
- let at=null,start=null;
+ let at=null,start=null,on=false;
  const show=a=>{
   if(a===at)return;
-  if(a){
-   if(!at)glow.style.transition='opacity .2s';
+  const slide=!!a&&!a.matches('.nav-wa');
+  if(slide){
+   if(!on)glow.style.transition='opacity .2s';
    glow.style.width=a.offsetWidth+'px';glow.style.transform='translateX('+a.offsetLeft+'px)';
-   if(!at){glow.offsetWidth;glow.style.transition=''}
+   if(!on){glow.offsetWidth;glow.style.transition=''}
   }
-  glow.classList.toggle('on',!!a);items.forEach(i=>i.classList.toggle('lit',i===a));at=a;
+  on=slide;glow.classList.toggle('on',on);items.forEach(i=>i.classList.toggle('lit',i===a));at=a;
  };
  const under=e=>items.find(i=>{const r=i.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top-30&&e.clientY<=r.bottom+30})||null;
  bar.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||start)show(under(e))});
@@ -72,7 +73,7 @@ bs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.serviceTab)));show(p
 (()=>{
 document.documentElement.classList.add('js');
 /* O preenchimento entra por onde o mouse chegou e sai por onde ele foi embora */
-document.querySelectorAll('.button').forEach(b=>{
+document.querySelectorAll('.button,.nav-wa').forEach(b=>{
  const at=e=>{const r=b.getBoundingClientRect();b.style.setProperty('--px',Math.max(0,Math.min(r.width,e.clientX-r.left))+'px');b.style.setProperty('--py',Math.max(0,Math.min(r.height,e.clientY-r.top))+'px');b.style.setProperty('--fill',Math.ceil(Math.hypot(r.width,r.height)/5)+2)};
  const area=b.closest('.case a')||b;['pointerenter','pointerleave'].forEach(n=>area.addEventListener(n,at))});
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
