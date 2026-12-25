@@ -141,14 +141,14 @@
     "id": "italo-efootball",
     "name": "Ítalo eFootball",
     "category": "Sites",
-    "kicker": "GAMES & COMUNIDADE",
-    "headline": "Comunidade em campo.",
-    "description": "Hub de conteúdo e comunidade para criador de eFootball, com vídeos, cursos e canais oficiais.",
+    "kicker": "GAMES & VÍDEO",
+    "headline": "O jogo começa no play.",
+    "description": "Site do canal de eFootball do Ítalo, com player de vídeos, dicas e curso.",
     "challenge": "Organizar diferentes formatos de conteúdo em uma experiência digital clara para fãs.",
     "features": [
       "Conteúdo em vídeo",
       "Páginas de cursos",
-      "Links de comunidades",
+      "Filtro por tipo de vídeo",
       "Navegação mobile"
     ],
     "stack": [
@@ -162,7 +162,7 @@
     "demo": "https://lucasjanoca.github.io/italo-efootball/",
     "repo": "https://github.com/lucasjanoca/italo-efootball",
     "theme": "football",
-    "model": "Conteúdo, cursos e comunidade"
+    "model": "Vídeos, dicas e curso"
   },
   {
     "id": "gestao-automotiva",
