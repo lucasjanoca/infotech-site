@@ -128,7 +128,7 @@
 }
 @media(max-width:900px){.assure li{grid-column:1/-1;min-height:250px}.assure ul{gap:12px}}
 @media(max-width:560px){.hero-go,.hero-go .button,.final-go .button{width:100%}.hero .button-lime,.button-dark{padding-inline:20px;font-size:17px;min-height:64px}}
-@media(prefers-reduced-motion:reduce){.hero :is(.line,.swap,.hero-show){animation:none}.path-image,.paths h3,.reel img,.case-img img{transition:none}}
+@media(prefers-reduced-motion:reduce){.hero :is(.line,.swap,.hero-show){animation:none}.swap b.on{position:static;display:block}.path-image,.paths h3,.reel img,.case-img img{transition:none}}
 
 /* Qualquer tela: um site real, fotografado inteiro nos três tamanhos */
 .t-screens{min-height:0!important}
