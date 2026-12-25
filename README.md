@@ -26,3 +26,7 @@ node scripts/optimize-covers.mjs
 ```
 
 A pesquisa que orienta a jornada comercial da página inicial está em `docs/pesquisa-marketing-conversao.md`.
+
+## Sistemas hospedados aqui
+
+`sistemas/` guarda a versão publicada do Sistema de Empilhadores e do Checklist (`/sistemas/empilhadores/` e `/sistemas/checklist/`). O histórico de desenvolvimento fica em repositório privado.

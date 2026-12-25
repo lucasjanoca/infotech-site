@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const htmlFiles = readdirSync(root, { recursive: true })
-  .filter((file) => typeof file === 'string' && file.endsWith('.html') && !file.startsWith('.git'));
+  .filter((file) => typeof file === 'string' && file.endsWith('.html') && !file.startsWith('.git') && !file.startsWith('sistemas'));
 const projectData = readFileSync(join(root, 'projects.json'), 'utf8');
 const projects = JSON.parse(projectData);
 const readme = readFileSync(join(root, 'README.md'), 'utf8');
@@ -60,7 +60,7 @@ for (const file of htmlFiles) {
 const expectedDestinations = new Map([
   ['stoski-films', 'https://lucasjanoca.github.io/stoski-films/'],
   ['italo-efootball', 'https://lucasjanoca.github.io/italo-efootball/'],
-  ['empilhadores', 'https://lucasjanoca.github.io/Sistema-De-Empilhamento-e-Checklist/empilhadores/?demo'],
+  ['empilhadores', 'https://infotech-io.com.br/sistemas/empilhadores/?demo'],
 ]);
 for (const [id, demo] of expectedDestinations) {
   assert.equal(projects.find((project) => project.id === id)?.demo, demo, `Destino publicado incorreto para ${id}.`);

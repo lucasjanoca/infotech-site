@@ -42,7 +42,7 @@ for (const [file, source] of html) {
 }
 
 const allHtmlFiles = readdirSync(root, { recursive: true })
-  .filter((file) => typeof file === 'string' && file.endsWith('.html') && !file.startsWith('.git'));
+  .filter((file) => typeof file === 'string' && file.endsWith('.html') && !file.startsWith('.git') && !file.startsWith('sistemas'));
 for (const file of allHtmlFiles) {
   const source = readFileSync(join(root, file), 'utf8');
   for (const match of source.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
