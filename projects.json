@@ -212,8 +212,8 @@
       "Supabase"
     ],
     "status": "Demonstração",
-    "stage": "Integração corporativa pendente",
-    "demo": "https://lucasjanoca.github.io/Sistema-De-Empilhamento-e-Checklist/empilhadores/",
+    "stage": "Demonstração aberta",
+    "demo": "https://lucasjanoca.github.io/Sistema-De-Empilhamento-e-Checklist/empilhadores/?demo",
     "repo": "https://github.com/lucasjanoca/Sistema-De-Empilhamento-e-Checklist",
     "theme": "empilhadores",
     "model": "Gestão de paletes e checklist"
